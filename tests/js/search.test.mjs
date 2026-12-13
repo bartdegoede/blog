@@ -35,6 +35,13 @@ test("rollup breaks score ties by post id ascending", () => {
   assert.deepEqual(rollupToPosts(["b","a"], [0.5,0.5]), [["a",0.5],["b",0.5]]);
 });
 
+test("rollup withIndex reports which chunk won, first one on a tie", () => {
+  assert.deepEqual(
+    rollupToPosts(["a","b","a","b","b"], [0.1,0.9,0.7,0.2,0.9], { withIndex: true }),
+    [["b",0.9,1],["a",0.7,2]],
+  );
+});
+
 test("a zero query vector scores zero, not NaN", () => {
   const s = cosineScores(new Float32Array([0, 0]), Int8Array.from([127, 0]), 1, 2);
   assert.equal(s[0], 0);
