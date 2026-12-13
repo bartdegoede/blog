@@ -69,6 +69,9 @@ in this order: render the audio, align it, then run `build_search_index.py` and
   it, so a mismatch goes unnoticed.
 - The aligner checks itself against Kokoro's real chunk starts and refuses to write
   timings with a median error over 250 ms.
+- `--proofread` (one MP3 or `--all`) transcribes the audio without seeing the text and lists
+  where they differ. Run it after rendering a new post: it catches words Kokoro garbles that
+  `--check` can't know about. The model mishears too, so listen before changing anything.
 - The index build prints "no audio links for ..." when timings are missing or stale.
 - Browser check: `hugo server --port 1314`, then
   `BASE_URL=http://localhost:1314 node tests/e2e/audio.e2e.mjs`.
