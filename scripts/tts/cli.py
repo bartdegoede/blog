@@ -20,7 +20,9 @@ from tts.chunk import sentence_chunks
 from tts.extract import to_narration
 from tts.lexicon import apply_lexicon, apply_pronunciation_rules, load_lexicon
 from tts.peaks import write_peaks
+from tts.spoken import chunk_starts, spoken_words
 from tts.stitch import stitch_to_mp3
+from tts.timings import sha256, sidecar, write_json
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
@@ -48,6 +50,16 @@ def render_post(md_path, voice, speed, lexicon, synth_fn, audio_dir=AUDIO_DIR):
     out = Path(audio_dir) / (md_path.stem + ".mp3")
     stitch_to_mp3(segments, out, sample_rate=SAMPLE_RATE)
     write_peaks(out)
+    # What was read, and when each chunk really starts. scripts/align_audio.py
+    # needs the exact text: given the wrong one it still times every word.
+    write_json(
+        sidecar(out, "narration"),
+        {
+            "audio_sha256": sha256(out),
+            "words": spoken_words(to_narration(md_path.read_text()), lexicon),
+            "chunk_starts": chunk_starts(chunks, segments, SAMPLE_RATE),
+        },
+    )
     return out
 
 
