@@ -1,7 +1,7 @@
 ---
 title: "Teaching my blog to listen to itself"
-date: 2026-12-14T09:00:00-05:00
-draft: true
+date: 2026-12-13T17:12:56-05:00
+draft: false
 slug: "search-blog-audio-word-timestamps"
 categories: ["machine learning", "ai", "search", "text-to-speech"]
 keywords: ["forced alignment", "speech recognition", "cohere transcribe", "kokoro", "text-to-speech", "word timestamps", "audio search", "semantic search", "hugo"]
@@ -11,15 +11,15 @@ related:
   - use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts
 ---
 
-{{<audio src="/audio/2026-12-14-teaching-my-blog-to-listen-to-itself.mp3" type="mp3">}}
+{{<audio src="/audio/2026-12-13-teaching-my-blog-to-listen-to-itself.mp3" type="mp3">}}
 
 Every post on this blog has [a narrated version](/narrating-your-blog-with-kokoro-a-local-opensource-model/), read by a small text-to-speech model that runs on my 2020 laptop (MacBook Air M1). Every post is also in [a search index](/semantic-search-in-your-browser/) that runs in your browser. Those two things didn't know about each other, which is kind of a waste. If search can find the paragraph you're looking for, and there's a recording of someone (something?) reading that paragraph, you should be able to press play right there.
 
 So now you can. Search for something on [the homepage](/), and results come with a little play button that takes you to the second where that passage is read:
 
-![Search results for "pronunciation of jargon", with a play button reading 3:42 under the first result](/img/2026-12-14-teaching-my-blog-to-listen-to-itself/search.png)
+![Search results for "pronunciation of jargon", with a play button reading 3:42 under the first result](/img/2026-12-13-teaching-my-blog-to-listen-to-itself/search.png)
 
-When I did some QA by clicking on a couple of those buttons to see if they worked, turns out it was happily reading out "hashtag" a lot.<!-- more -->
+When I did some QA by clicking on a couple of those buttons to see if they worked, turns out it was happily reading out "hash" a lot.<!-- more -->
 
 Before we get into it: I recently joined [Cohere](https://cohere.com), and the transcription model used in this post is [one we just released](https://cohere.com/blog/transcribe-2). This isn't a benchmark, I didn't do any comparisons with anything else; the idea is a fun, maybe slightly pointless thing to do with a speech model that happens to run on my laptop.
 
@@ -60,7 +60,7 @@ So now the rendering script writes down both, as pairs, right next to the MP3. A
 
 In the old days you'd need someone to listen to the audio and write down when every word starts. But this audio was _generated_. Kokoro reads a post in chunks of a few sentences, and I know exactly how long each of those chunks is, so I know when each one starts. Free answer key! [^free]
 
-Across the 18 posts I had at time of writing (159 minutes of audio, 26,184 words) there are 471 of those starting points. The alignment is off by **27 milliseconds** in the average case, 95% are within 65 milliseconds, and the worst one is off by 113. That's way more precise than a play button needs to be. Do keep in mind that this is about the easiest audio imaginable: one voice, no background noise, no "uhm"s.
+Across the 18 posts I had at time of writing (159 minutes of audio, 26,184 words) there are 471 of those starting points. The alignment is off by **27 milliseconds** in the median case, 95% are within 65 milliseconds, and the worst one is off by 113. That's way more precise than a play button needs to be. Do keep in mind that this is about the easiest audio imaginable: one voice, no background noise, no "uhm"s.
 
 ## It'll align anything
 
@@ -74,7 +74,7 @@ In hindsight that's when I (re)learned what the _forced_ in forced alignment mea
 
 With everything in place I was clicking through some search results to check them by ear. One of them jumps to a section in [the toolshed post](/toolshed-mcp-servers-for-claude-code-and-codex/) called "Secrets go in the keychain". There was something right before "secrets".
 
-{{<audio src="/audio/2026-12-14-teaching-my-blog-to-listen-to-itself-hash.mp3" type="mp3">}}
+{{<audio src="/audio/2026-12-13-teaching-my-blog-to-listen-to-itself-hash.mp3" type="mp3">}}
 
 "_Hash_ secrets go in the keychain."
 
