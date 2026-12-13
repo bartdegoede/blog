@@ -52,6 +52,25 @@ Converts blog post markdown to an MP3 using a **local** Kokoro-82M model (via
 - `--all` backs existing audio up to `backups/` (copy, never delete) before re-rendering.
 - Outputs to `assets/audio/<markdown-stem>.mp3` (content-hashed into the page by Hugo's `fingerprint` so re-rendered audio busts caches).
 
+### Word timings for audio search
+
+```bash
+uv run --script scripts/align_audio.py assets/audio/<post>.mp3   # or --all
+```
+
+Search results link to the moment a passage is read. For a new or re-rendered post,
+in this order: render the audio, align it, then run `build_search_index.py` and
+`gen_parity_fixture.py`. Commit the `.narration.json` and `.words.json` files.
+
+- Rendering saves the exact text read in `<post>.narration.json`. Alignment uses that,
+  never the Markdown: Cohere Transcribe 2 Nano times every word of *any* text you give
+  it, so a mismatch goes unnoticed.
+- The aligner checks itself against Kokoro's real chunk starts and refuses to write
+  timings with a median error over 250 ms.
+- The index build prints "no audio links for ..." when timings are missing or stale.
+- Browser check: `hugo server --port 1314`, then
+  `BASE_URL=http://localhost:1314 node tests/e2e/audio.e2e.mjs`.
+
 ## Architecture
 
 **Important:** The `public/` directory is a **git submodule** (registered in `.gitmodules`) that tracks the `master` branch of the GitHub Pages deployment repo (`bartdegoede.github.io`). Its build output is committed and pushed to *that* repo, not to this one's history. The `deploy.sh` script handles committing and pushing within `public/` independently; the parent repo's submodule pointer is intentionally left lagging (`M public` in `git status` is expected — don't feel obliged to bump it).
