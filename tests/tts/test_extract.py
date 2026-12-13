@@ -73,3 +73,8 @@ def test_collapses_whitespace():
     prose = to_narration(md)
     assert "\n" not in prose
     assert "Line one. Line two." in prose
+
+
+def test_drops_display_equations():
+    md = "That comes to:\n\n$$6{,}400 \\times 4 \\approx 9.2 \\text{ GB}$$\n\nIt costs $5."
+    assert to_narration(md) == "That comes to: It costs $5."

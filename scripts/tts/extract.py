@@ -23,10 +23,12 @@ _FOOTNOTE_REF = re.compile(r"\[\^[\w-]+\]")
 # A Markdown table separator row, e.g. "|---|:--:|". Require 3+ hyphens per cell
 # so ordinary prose (an em-dash written as "10--20") is left alone.
 _TABLE_SEP = re.compile(r"\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?")
+# "$$...$$" equations: LaTeX source, which would be read out symbol by symbol.
+_DISPLAY_MATH = re.compile(r"\$\$.*?\$\$", re.DOTALL)
 
 
 def to_narration(md_text: str) -> str:
-    prose = to_prose(md_text)
+    prose = _DISPLAY_MATH.sub(" ", to_prose(md_text))
     paragraphs = re.split(r"\n\s*\n", prose)
     paragraphs = [p for p in paragraphs if not _FOOTNOTE_DEF_START.match(p.lstrip())]
     prose = "\n\n".join(paragraphs)
