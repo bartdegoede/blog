@@ -4,14 +4,17 @@ Configuration is not a matter of taste: it is what the eval selected. See
 docs/superpowers/specs/2026-07-08-browser-semantic-search-results.md.
 """
 
+import json
 import shutil
 import tempfile
 from pathlib import Path
 
+from audio_times import add_to_index, chunk_times
 from publishable import split_posts
 from sss_eval.build import build
 
 CORPUS = Path("content/post")
+AUDIO = Path("assets/audio")
 OUTDIR = Path("static/search")
 
 # Selected by the pre-registered ship rule. 4.21 MB first-query download,
@@ -62,6 +65,12 @@ def main() -> None:
             chunk_overlap=CHUNK_OVERLAP,
             title_prefix=True,
         )
+    chunks = json.loads((OUTDIR / manifest["files"]["chunks"]).read_text())
+    times, problems = chunk_times(chunks, split_posts(CORPUS)[0], AUDIO)
+    add_to_index(OUTDIR, manifest, times)
+    for problem in problems:
+        print(f"no audio links for {problem}")
+    print(f"{sum(t is not None for t in times)} of {len(times)} chunks have an audio time")
     prune_stale(OUTDIR, manifest)
     total = sum(
         (OUTDIR / manifest["files"][k]).stat().st_size for k in ("tokens", "scales", "vocab")
