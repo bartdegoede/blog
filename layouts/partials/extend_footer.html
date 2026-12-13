@@ -226,26 +226,18 @@ document.addEventListener('DOMContentLoaded', function() {
         return html;
     }
 
-    // Semantic/hybrid results are ranked post slugs, not chunk records, so
-    // they need a display record. getChunks() returns all 313 chunk rows;
-    // for a given slug we want the *winning* chunk's snippet (the one that
-    // actually produced the post's score).
-    //
-    // TODO: searchSemantic/searchHybrid roll per-chunk scores up to one
-    // best-per-post entry via rollupToPosts() and discard which chunk won,
-    // so we can't recover it here. As a placeholder we take the *first*
-    // chunk record whose post === slug, which is frequently not the chunk
-    // that matched. Surfacing the real winning chunk needs
-    // rollupToPosts(..., {withIndex: true}) returning the winning row index
-    // alongside the score, which Part 3 can add.
+    // Semantic/hybrid results are [slug, score, row]; row is the post's
+    // best-matching chunk, whose snippet is the one worth showing. It's missing
+    // only when the query has no words the model knows (a pure keyword hit),
+    // where the post's first chunk stands in.
     async function renderSemanticHtml(ranked) {
         if (ranked.length === 0) return null;
 
         const chunks = await getChunks();
         let html = renderCountHtml(Math.min(ranked.length, MAX_RESULTS), ranked.length);
 
-        ranked.slice(0, MAX_RESULTS).forEach(([slug]) => {
-            const chunk = chunks.find(c => c.post === slug);
+        ranked.slice(0, MAX_RESULTS).forEach(([slug, , row]) => {
+            const chunk = chunks[row] || chunks.find(c => c.post === slug);
             if (!chunk) return;
 
             const snippet = chunk.snippet ? cleanSnippet(chunk.snippet, 180) : '';

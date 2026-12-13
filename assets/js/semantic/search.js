@@ -65,21 +65,25 @@ export function cosineScores(query, docs, nChunks, dims) {
  *
  * @param {Array} posts - length nChunks, posts[i] is the post id owning chunk i
  * @param {number[]|Float32Array} scores - length nChunks
- * @returns {Array<[post: any, score: number]>} sorted descending by score,
+ * @param {{withIndex?: boolean}} [opts] - withIndex appends the winning
+ *   chunk's row to each entry (the first such row on a tie)
+ * @returns {Array<[post: any, score: number, row?: number]>} sorted descending by score,
  *   ties broken by post id ascending (matches Python's `(-score, post_id)`
  *   sort key, so the two implementations cannot diverge)
  */
-export function rollupToPosts(posts, scores) {
+export function rollupToPosts(posts, scores, { withIndex = false } = {}) {
   const best = new Map();
   for (let i = 0; i < posts.length; i++) {
     const post = posts[i];
     const score = scores[i];
     const prev = best.get(post);
-    if (prev === undefined || score > prev) {
-      best.set(post, score);
+    if (prev === undefined || score > prev.score) {
+      best.set(post, { score, row: i });
     }
   }
-  const entries = Array.from(best.entries());
+  const entries = Array.from(best, ([post, { score, row }]) =>
+    withIndex ? [post, score, row] : [post, score]
+  );
   entries.sort((a, b) => {
     if (b[1] !== a[1]) return b[1] - a[1];
     return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0;

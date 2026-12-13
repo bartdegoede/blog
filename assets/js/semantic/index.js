@@ -118,7 +118,8 @@ export const MIN_SCORE = 0.2;
 /**
  * @param {string} query
  * @param {{minScore?: number}} [opts]
- * @returns {Promise<Array<[post: any, score: number]>>}
+ * @returns {Promise<Array<[post: any, score: number, row: number]>>} row is the
+ *   post's best-scoring chunk, an index into getChunks()
  */
 export async function searchSemantic(query, { minScore = 0 } = {}) {
   const idx = await loadIndex();
@@ -130,7 +131,7 @@ export async function searchSemantic(query, { minScore = 0 } = {}) {
   const vector = embedQuery(ids, idx.tokens, idx.scales, idx.manifest.dims);
   const scores = cosineScores(vector, idx.docs, idx.manifest.n_chunks, idx.manifest.dims);
   const posts = idx.chunks.map((chunk) => chunk.post);
-  const ranked = rollupToPosts(posts, scores);
+  const ranked = rollupToPosts(posts, scores, { withIndex: true });
   return minScore > 0 ? ranked.filter(([, score]) => score >= minScore) : ranked;
 }
 
@@ -139,7 +140,8 @@ export async function searchSemantic(query, { minScore = 0 } = {}) {
  * @param {any[]} keywordRanking - post ids, best first, from the existing
  *   Fuse.js search
  * @param {{minScore?: number}} [opts]
- * @returns {Promise<Array<[post: any, score: number]>>}
+ * @returns {Promise<Array<[post: any, score: number, row: number|undefined]>>}
+ *   row as in searchSemantic; undefined if the query has no known words
  *
  * The floor is applied to the semantic ranking *before* fusion. RRF scores are
  * reciprocal ranks, not similarities, so there is nothing meaningful to threshold
@@ -147,8 +149,13 @@ export async function searchSemantic(query, { minScore = 0 } = {}) {
  * threshold, and dropping an exact-token match would defeat the point of fusing.
  */
 export async function searchHybrid(query, keywordRanking, { minScore = 0 } = {}) {
-  const semanticRanking = (await searchSemantic(query, { minScore })).map(([post]) => post);
-  return rrf([keywordRanking, semanticRanking]);
+  // Unfiltered, so a keyword hit below the floor still knows its best chunk.
+  const all = await searchSemantic(query);
+  const rows = new Map(all.map(([post, , row]) => [post, row]));
+  const semanticRanking = all
+    .filter(([, score]) => minScore <= 0 || score >= minScore)
+    .map(([post]) => post);
+  return rrf([keywordRanking, semanticRanking]).map(([post, score]) => [post, score, rows.get(post)]);
 }
 
 /**
