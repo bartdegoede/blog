@@ -165,3 +165,32 @@ export async function getChunks() {
   const idx = await loadIndex();
   return idx.chunks;
 }
+
+export { formatTime, timeHash } from "../audio/time.js";
+
+let audioTimesPromise = null;
+
+async function fetchAudioTimes(base) {
+  const { manifest } = await loadIndex(base);
+  if (!manifest.files.audio) return [];
+  const res = await fetch(`${base}/${manifest.files.audio}`);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const times = await res.json();
+  assertLength(times.length, manifest.n_chunks, "audio.json");
+  return times;
+}
+
+/**
+ * When each chunk is read aloud, in seconds, by row; null if it isn't. Optional
+ * extra: any failure gives an empty list, so results just have no audio links.
+ * @returns {Promise<Array<number|null>>}
+ */
+export function getAudioTimes(base = "/search") {
+  if (!audioTimesPromise) {
+    audioTimesPromise = fetchAudioTimes(base).catch((err) => {
+      console.warn("no audio links in search results:", err);
+      return [];
+    });
+  }
+  return audioTimesPromise;
+}
