@@ -7,8 +7,9 @@ misaki and collecting those words tells you what to add to scripts/tts_lexicon.y
 
 import re
 
-# Tokens without any letters (markdown leftovers like "#" and ">", "[1]", "[...]")
-# are dropped silently by misaki, which is what we want; don't report them.
+# Tokens without any letters (">", "[1]", "[...]") aren't reported. Most are silent,
+# but not all: the renderer falls back to espeak, which reads "#" as "hash" and emoji
+# by name. extract.py removes those before they get here.
 _HAS_LETTER = re.compile(r"[A-Za-z]")
 
 

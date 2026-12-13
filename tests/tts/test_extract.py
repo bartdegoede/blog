@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import re
+
 from tts.extract import to_narration
 
 
@@ -73,3 +75,31 @@ def test_collapses_whitespace():
     prose = to_narration(md)
     assert "\n" not in prose
     assert "Line one. Line two." in prose
+
+
+def test_drops_display_equations():
+    md = "That comes to:\n\n$$6{,}400 \\times 4 \\approx 9.2 \\text{ GB}$$\n\nIt costs $5."
+    assert to_narration(md) == "That comes to: It costs $5."
+
+
+def test_headings_lose_their_hashes_and_end_in_a_pause():
+    # Kokoro reads "##" as "hash".
+    md = "Intro.\n\n## Secrets go in the keychain\n\nThis was it.\n\n### Why?\n\nBecause C# and #1.\n"
+    assert to_narration(md) == (
+        "Intro. Secrets go in the keychain. This was it. Why? Because C# and #1."
+    )
+
+
+def test_drops_emoji_and_markdown_backslashes():
+    # Read as "upside-down face", "white heavy check mark" and "backslash".
+    md = "huh? 🙃 Fine (🤗).\n\\\n✅ Works\\!\n\n\\- item, Things™ at 20°"
+    assert to_narration(md) == "huh? Fine . Works! - item, Things™ at 20°"
+
+
+def test_no_post_has_symbols_that_get_read_out():
+    for post in Path("content/post").glob("*.md"):
+        # Inline code may quote a "##" on purpose; there "hash" is the right reading.
+        text = re.sub(r"`[^`\n]+`", "code", post.read_text())
+        words = to_narration(text).split()
+        bad = [w for w in words if re.fullmatch(r"#+|\\.?", w) or re.search(r"[☀-➿\U0001f000-\U0001faff]", w)]
+        assert not bad, f"{post.name}: {bad}"

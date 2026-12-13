@@ -126,3 +126,16 @@ def test_peaks_flag_backfills_all_mp3s(tmp_path, monkeypatch):
     assert (audio / "a.peaks.json").exists()
     assert (audio / "b.peaks.json").exists()
     assert "2" in result.output
+
+
+def test_render_post_records_what_was_read(tmp_path):
+    import hashlib
+    import json
+
+    md = tmp_path / "p.md"
+    md.write_text("We ship int8 vectors.")
+    out = render_post(md, "af_heart", 1.0, {"int8": "int eight"}, _fake_synth, audio_dir=tmp_path)
+    record = json.loads((tmp_path / "p.narration.json").read_text())
+    assert record["audio_sha256"] == hashlib.sha256(out.read_bytes()).hexdigest()
+    assert record["words"][2] == ["int8", "int eight"]
+    assert record["chunk_starts"] == [[0, 0.0]]

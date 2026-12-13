@@ -71,4 +71,13 @@
   {{- end }}
 </article>
 
+{{- /* Here, not in extend_footer.html: the footer is partialCached across pages. */ -}}
+{{- if .HasShortcode "audio" }}
+{{- $jump := resources.Get "js/audio/jump.js" | js.Build (dict "minify" true "target" "es2017" "format" "esm") | fingerprint }}
+<script type="module" data-cf-async="false">
+import { followTimeHash } from "{{ $jump.RelPermalink }}";
+followTimeHash();
+</script>
+{{- end }}
+
 {{- end }}{{/* end main */}}

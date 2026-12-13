@@ -3,7 +3,7 @@
 {{- $js := resources.Get "js/semantic/index.js" | js.Build (dict "minify" true "target" "es2017" "format" "esm") | fingerprint -}}
 <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" data-cf-async="false"></script>
 <script type="module" data-cf-async="false">
-import { loadIndex, searchSemantic, searchHybrid, getChunks, MIN_SCORE } from "{{ $js.RelPermalink }}";
+import { loadIndex, searchSemantic, searchHybrid, getChunks, getAudioTimes, formatTime, timeHash, MIN_SCORE } from "{{ $js.RelPermalink }}";
 
 document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('searchInput');
@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function() {
     async function renderSemanticHtml(ranked) {
         if (ranked.length === 0) return null;
 
-        const chunks = await getChunks();
+        const [chunks, times] = await Promise.all([getChunks(), getAudioTimes()]);
         let html = renderCountHtml(Math.min(ranked.length, MAX_RESULTS), ranked.length);
 
         ranked.slice(0, MAX_RESULTS).forEach(([slug, , row]) => {
@@ -241,6 +241,10 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!chunk) return;
 
             const snippet = chunk.snippet ? cleanSnippet(chunk.snippet, 180) : '';
+            const time = times[row];
+            const listen = typeof time === 'number'
+                ? `<a class="audio-jump" aria-label="Listen to ${esc(chunk.title)} from ${formatTime(time)}" href="${chunk.href}${timeHash(time)}">&#9654; ${formatTime(time)}</a>`
+                : '';
 
             html += `
                 <article class="post-entry">
@@ -249,6 +253,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </header>
                     ${snippet ? `<div class="entry-content"><p>${esc(snippet)}</p></div>` : ''}
                     <a class="entry-link" aria-label="post link to ${esc(chunk.title)}" href="${chunk.href}"></a>
+                    ${listen}
                 </article>
             `;
         });

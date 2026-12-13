@@ -246,6 +246,33 @@ input[type="search"] {
     cursor: not-allowed;
 }
 
+/* "Listen from 3:42" on a search result. Sits above .entry-link, which covers the card.
+   The id is needed to undo PaperMod's "#searchResults a", which does the stretching. */
+#searchResults .audio-jump {
+    position: relative;
+    z-index: 1;
+    width: auto;
+    height: auto;
+    display: inline-block;
+    margin-top: 0.75rem;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.85rem;
+    border: 1px solid var(--tertiary);
+    border-radius: 999px;
+    color: var(--secondary);
+}
+
+#searchResults .audio-jump:hover,
+#searchResults .audio-jump:focus-visible {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+#searchResults .audio-jump:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
 /* Responsive adjustments for audio player */
 @media (max-width: 768px) {
     .tts-player {

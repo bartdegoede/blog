@@ -48,9 +48,33 @@ Converts blog post markdown to an MP3 using a **local** Kokoro-82M model (via
   names (Qwen, Smol), units (MB, tok/s), slang, compounds (shortcode,
   leaderboard) and typos. Plain respellings often aren't known either; use
   misaki's inline phoneme override, e.g. `Qwen3: "[Qwen](/kwˈɛn/) three"`, and
-  re-check. Letterless leftovers (`#`, `>`, `[1]`) are dropped and not reported.
+  re-check. It doesn't report symbols, and Kokoro does read some of those out: `##` as
+  "hash", `\` as "backslash", emoji by name. `extract.py` strips these; add new
+  offenders there.
 - `--all` backs existing audio up to `backups/` (copy, never delete) before re-rendering.
 - Outputs to `assets/audio/<markdown-stem>.mp3` (content-hashed into the page by Hugo's `fingerprint` so re-rendered audio busts caches).
+
+### Word timings for audio search
+
+```bash
+uv run --script scripts/align_audio.py assets/audio/<post>.mp3   # or --all
+```
+
+Search results link to the moment a passage is read. For a new or re-rendered post,
+in this order: render the audio, align it, then run `build_search_index.py` and
+`gen_parity_fixture.py`. Commit the `.narration.json` and `.words.json` files.
+
+- Rendering saves the exact text read in `<post>.narration.json`. Alignment uses that,
+  never the Markdown: Cohere Transcribe 2 Nano times every word of *any* text you give
+  it, so a mismatch goes unnoticed.
+- The aligner checks itself against Kokoro's real chunk starts and refuses to write
+  timings with a median error over 250 ms.
+- `--proofread` (one MP3 or `--all`) transcribes the audio without seeing the text and lists
+  where they differ. Run it after rendering a new post: it catches words Kokoro garbles that
+  `--check` can't know about. The model mishears too, so listen before changing anything.
+- The index build prints "no audio links for ..." when timings are missing or stale.
+- Browser check: `hugo server --port 1314`, then
+  `BASE_URL=http://localhost:1314 node tests/e2e/audio.e2e.mjs`.
 
 ## Architecture
 

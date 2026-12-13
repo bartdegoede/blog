@@ -1,11 +1,12 @@
 {
   "sss_eval_version": "0.1.0",
   "manifest_files": {
-    "chunks": "chunks.90d786d52d43.json",
-    "docs": "docs.97025aa29fed.bin",
+    "chunks": "chunks.9e26a2daad9a.json",
+    "docs": "docs.f1463a47523a.bin",
     "tokens": "tokens.5f3d9776bbef.bin",
     "scales": "scales.9dd8a81e1204.bin",
-    "vocab": "vocab.00175329ae71.json"
+    "vocab": "vocab.00175329ae71.json",
+    "audio": "audio.b0fb923d89b4.json"
   },
   "fuse_rankings": {
     "lunr": [
@@ -416,6 +417,7 @@
         "semantic-search-in-your-browser",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "free-ssl-on-github-pages-with-a-custom-domain",
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin"
       ],
@@ -436,6 +438,7 @@
         "ai-agent-dungeon-crawl",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "free-ssl-on-github-pages-with-a-custom-domain",
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin"
       ]
@@ -725,7 +728,8 @@
         "fine-tuning-a-small-language-model-for-rag",
         "rag-with-a-small-language-model-in-the-browser",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
-        "tab-plus-search-from-your-url-bar-with-opensearch"
+        "tab-plus-search-from-your-url-bar-with-opensearch",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
@@ -745,7 +749,8 @@
         "fine-tuning-a-small-language-model-for-rag",
         "rag-with-a-small-language-model-in-the-browser",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
-        "tab-plus-search-from-your-url-bar-with-opensearch"
+        "tab-plus-search-from-your-url-bar-with-opensearch",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -1029,6 +1034,7 @@
         "migrating-hugo-blog-with-claude-code",
         "searching-your-hugo-site-with-lunr",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps",
         "ai-agent-dungeon-crawl",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
@@ -1049,6 +1055,7 @@
         "migrating-hugo-blog-with-claude-code",
         "searching-your-hugo-site-with-lunr",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps",
         "ai-agent-dungeon-crawl",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
@@ -1325,6 +1332,7 @@
       ],
       "semantic_ranking": [
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
+        "search-blog-audio-word-timestamps",
         "migrating-hugo-blog-with-claude-code",
         "searching-your-hugo-site-with-lunr",
         "use-hugo-output-formats-to-generate-lunr-index-files",
@@ -1346,6 +1354,7 @@
       "hybrid_ranking": [
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "migrating-hugo-blog-with-claude-code",
+        "search-blog-audio-word-timestamps",
         "searching-your-hugo-site-with-lunr",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "rag-with-a-small-language-model-in-the-browser",
@@ -1644,6 +1653,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "free-ssl-on-github-pages-with-a-custom-domain",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "running-a-coding-agent-locally",
         "github-pages-and-lets-encrypt",
@@ -1665,6 +1675,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "free-ssl-on-github-pages-with-a-custom-domain",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "running-a-coding-agent-locally",
         "github-pages-and-lets-encrypt",
@@ -1957,7 +1968,8 @@
         "ai-agent-dungeon-crawl",
         "fine-tuning-a-small-language-model-for-rag",
         "migrating-hugo-blog-with-claude-code",
-        "building-a-semantic-search-engine-in-250-lines-of-python"
+        "building-a-semantic-search-engine-in-250-lines-of-python",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "free-ssl-on-github-pages-with-a-custom-domain",
@@ -1977,7 +1989,8 @@
         "ai-agent-dungeon-crawl",
         "fine-tuning-a-small-language-model-for-rag",
         "migrating-hugo-blog-with-claude-code",
-        "building-a-semantic-search-engine-in-250-lines-of-python"
+        "building-a-semantic-search-engine-in-250-lines-of-python",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -2266,7 +2279,8 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "tab-plus-search-from-your-url-bar-with-opensearch",
-        "migrating-hugo-blog-with-claude-code"
+        "migrating-hugo-blog-with-claude-code",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "modernizing-python-search-engine",
@@ -2286,7 +2300,8 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "tab-plus-search-from-your-url-bar-with-opensearch",
-        "migrating-hugo-blog-with-claude-code"
+        "migrating-hugo-blog-with-claude-code",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -2560,6 +2575,7 @@
         "rag-with-a-small-language-model-in-the-browser",
         "building-a-semantic-search-engine-in-250-lines-of-python",
         "fine-tuning-a-small-language-model-for-rag",
+        "search-blog-audio-word-timestamps",
         "semantic-search-in-your-browser",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "building-a-full-text-search-engine-150-lines-of-code",
@@ -2581,6 +2597,7 @@
         "semantic-search-in-your-browser",
         "rag-with-a-small-language-model-in-the-browser",
         "fine-tuning-a-small-language-model-for-rag",
+        "search-blog-audio-word-timestamps",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "building-a-full-text-search-engine-150-lines-of-code",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
@@ -2868,6 +2885,7 @@
         "migrating-hugo-blog-with-claude-code",
         "searching-your-hugo-site-with-lunr",
         "building-a-full-text-search-engine-150-lines-of-code",
+        "search-blog-audio-word-timestamps",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "building-a-semantic-search-engine-in-250-lines-of-python",
         "toolshed-mcp-servers-for-claude-code-and-codex",
@@ -2889,6 +2907,7 @@
         "semantic-search-in-your-browser",
         "searching-your-hugo-site-with-lunr",
         "building-a-full-text-search-engine-150-lines-of-code",
+        "search-blog-audio-word-timestamps",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "building-a-semantic-search-engine-in-250-lines-of-python",
         "toolshed-mcp-servers-for-claude-code-and-codex",
@@ -3182,6 +3201,7 @@
         "searching-your-hugo-site-with-lunr",
         "ai-agent-dungeon-crawl",
         "migrating-hugo-blog-with-claude-code",
+        "search-blog-audio-word-timestamps",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "building-a-full-text-search-engine-150-lines-of-code",
         "toolshed-mcp-servers-for-claude-code-and-codex",
@@ -3202,6 +3222,7 @@
         "searching-your-hugo-site-with-lunr",
         "ai-agent-dungeon-crawl",
         "migrating-hugo-blog-with-claude-code",
+        "search-blog-audio-word-timestamps",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "building-a-full-text-search-engine-150-lines-of-code",
         "toolshed-mcp-servers-for-claude-code-and-codex",
@@ -3496,6 +3517,7 @@
         "fine-tuning-a-small-language-model-for-rag",
         "searching-your-hugo-site-with-lunr",
         "rag-with-a-small-language-model-in-the-browser",
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
@@ -3516,6 +3538,7 @@
         "fine-tuning-a-small-language-model-for-rag",
         "searching-your-hugo-site-with-lunr",
         "rag-with-a-small-language-model-in-the-browser",
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
@@ -3822,6 +3845,7 @@
         "ai-agent-dungeon-crawl",
         "searching-your-hugo-site-with-lunr",
         "modernizing-python-search-engine",
+        "search-blog-audio-word-timestamps",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
@@ -3842,6 +3866,7 @@
         "ai-agent-dungeon-crawl",
         "searching-your-hugo-site-with-lunr",
         "modernizing-python-search-engine",
+        "search-blog-audio-word-timestamps",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
@@ -4136,6 +4161,7 @@
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
+        "search-blog-audio-word-timestamps",
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "rag-with-a-small-language-model-in-the-browser",
@@ -4156,6 +4182,7 @@
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
+        "search-blog-audio-word-timestamps",
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "rag-with-a-small-language-model-in-the-browser",
@@ -4439,6 +4466,7 @@
         0.10546688735485077
       ],
       "semantic_ranking": [
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "fine-tuning-a-small-language-model-for-rag",
@@ -4459,6 +4487,7 @@
         "free-ssl-on-github-pages-with-a-custom-domain"
       ],
       "hybrid_ranking": [
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "fine-tuning-a-small-language-model-for-rag",
@@ -4773,6 +4802,7 @@
         "semantic-search-in-your-browser",
         "migrating-hugo-blog-with-claude-code",
         "building-a-semantic-search-engine-in-250-lines-of-python",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "ai-agent-dungeon-crawl"
       ],
@@ -4793,6 +4823,7 @@
         "semantic-search-in-your-browser",
         "migrating-hugo-blog-with-claude-code",
         "building-a-semantic-search-engine-in-250-lines-of-python",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "ai-agent-dungeon-crawl"
       ]
@@ -5089,7 +5120,8 @@
         "github-pages-and-lets-encrypt",
         "searching-your-hugo-site-with-lunr",
         "tab-plus-search-from-your-url-bar-with-opensearch",
-        "narrating-your-blog-with-kokoro-a-local-opensource-model"
+        "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "migrating-hugo-blog-with-claude-code",
@@ -5109,7 +5141,8 @@
         "github-pages-and-lets-encrypt",
         "searching-your-hugo-site-with-lunr",
         "tab-plus-search-from-your-url-bar-with-opensearch",
-        "narrating-your-blog-with-kokoro-a-local-opensource-model"
+        "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -5395,6 +5428,7 @@
         "ai-agent-dungeon-crawl",
         "rag-with-a-small-language-model-in-the-browser",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
+        "search-blog-audio-word-timestamps",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "fine-tuning-a-small-language-model-for-rag",
         "toolshed-mcp-servers-for-claude-code-and-codex",
@@ -5415,6 +5449,7 @@
         "ai-agent-dungeon-crawl",
         "rag-with-a-small-language-model-in-the-browser",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
+        "search-blog-audio-word-timestamps",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "fine-tuning-a-small-language-model-for-rag",
         "toolshed-mcp-servers-for-claude-code-and-codex",
@@ -5710,6 +5745,7 @@
         "fine-tuning-a-small-language-model-for-rag",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "running-a-coding-agent-locally",
+        "search-blog-audio-word-timestamps",
         "github-pages-and-lets-encrypt",
         "rag-with-a-small-language-model-in-the-browser",
         "searching-your-hugo-site-with-lunr",
@@ -5730,6 +5766,7 @@
         "fine-tuning-a-small-language-model-for-rag",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "running-a-coding-agent-locally",
+        "search-blog-audio-word-timestamps",
         "github-pages-and-lets-encrypt",
         "rag-with-a-small-language-model-in-the-browser",
         "searching-your-hugo-site-with-lunr",
@@ -6038,6 +6075,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "tab-plus-search-from-your-url-bar-with-opensearch",
+        "search-blog-audio-word-timestamps",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "ai-agent-dungeon-crawl"
       ],
@@ -6058,6 +6096,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "tab-plus-search-from-your-url-bar-with-opensearch",
+        "search-blog-audio-word-timestamps",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "ai-agent-dungeon-crawl"
       ]
@@ -6357,7 +6396,8 @@
         "fine-tuning-a-small-language-model-for-rag",
         "modernizing-python-search-engine",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
-        "ai-agent-dungeon-crawl"
+        "ai-agent-dungeon-crawl",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "building-a-semantic-search-engine-in-250-lines-of-python",
@@ -6377,7 +6417,8 @@
         "fine-tuning-a-small-language-model-for-rag",
         "modernizing-python-search-engine",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
-        "ai-agent-dungeon-crawl"
+        "ai-agent-dungeon-crawl",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -6671,7 +6712,8 @@
         "building-a-full-text-search-engine-150-lines-of-code",
         "modernizing-python-search-engine",
         "building-a-semantic-search-engine-in-250-lines-of-python",
-        "narrating-your-blog-with-kokoro-a-local-opensource-model"
+        "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "semantic-search-in-your-browser",
@@ -6691,7 +6733,8 @@
         "building-a-full-text-search-engine-150-lines-of-code",
         "modernizing-python-search-engine",
         "building-a-semantic-search-engine-in-250-lines-of-python",
-        "narrating-your-blog-with-kokoro-a-local-opensource-model"
+        "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -6984,7 +7027,8 @@
         "fine-tuning-a-small-language-model-for-rag",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "free-ssl-on-github-pages-with-a-custom-domain",
-        "github-pages-and-lets-encrypt"
+        "github-pages-and-lets-encrypt",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "building-a-full-text-search-engine-150-lines-of-code",
@@ -7004,7 +7048,8 @@
         "fine-tuning-a-small-language-model-for-rag",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "free-ssl-on-github-pages-with-a-custom-domain",
-        "github-pages-and-lets-encrypt"
+        "github-pages-and-lets-encrypt",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -7290,6 +7335,7 @@
         "fine-tuning-a-small-language-model-for-rag",
         "modernizing-python-search-engine",
         "semantic-search-in-your-browser",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "rag-with-a-small-language-model-in-the-browser",
         "building-a-full-text-search-engine-150-lines-of-code",
@@ -7310,6 +7356,7 @@
         "fine-tuning-a-small-language-model-for-rag",
         "modernizing-python-search-engine",
         "semantic-search-in-your-browser",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "rag-with-a-small-language-model-in-the-browser",
         "building-a-full-text-search-engine-150-lines-of-code",
@@ -7606,7 +7653,8 @@
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "fine-tuning-a-small-language-model-for-rag",
         "rag-with-a-small-language-model-in-the-browser",
-        "use-hugo-output-formats-to-generate-lunr-index-files"
+        "use-hugo-output-formats-to-generate-lunr-index-files",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "running-a-coding-agent-locally",
@@ -7626,7 +7674,8 @@
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "fine-tuning-a-small-language-model-for-rag",
         "rag-with-a-small-language-model-in-the-browser",
-        "use-hugo-output-formats-to-generate-lunr-index-files"
+        "use-hugo-output-formats-to-generate-lunr-index-files",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -7918,7 +7967,8 @@
         "running-a-coding-agent-locally",
         "github-pages-and-lets-encrypt",
         "rag-with-a-small-language-model-in-the-browser",
-        "narrating-your-blog-with-kokoro-a-local-opensource-model"
+        "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "searching-your-hugo-site-with-lunr",
@@ -7938,7 +7988,8 @@
         "running-a-coding-agent-locally",
         "github-pages-and-lets-encrypt",
         "rag-with-a-small-language-model-in-the-browser",
-        "narrating-your-blog-with-kokoro-a-local-opensource-model"
+        "narrating-your-blog-with-kokoro-a-local-opensource-model",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -8221,6 +8272,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "modernizing-python-search-engine",
+        "search-blog-audio-word-timestamps",
         "searching-your-hugo-site-with-lunr",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "ai-agent-dungeon-crawl",
@@ -8241,6 +8293,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "modernizing-python-search-engine",
+        "search-blog-audio-word-timestamps",
         "searching-your-hugo-site-with-lunr",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "ai-agent-dungeon-crawl",
@@ -8527,6 +8580,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "migrating-hugo-blog-with-claude-code",
+        "search-blog-audio-word-timestamps",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "fine-tuning-a-small-language-model-for-rag",
         "running-a-coding-agent-locally",
@@ -8547,6 +8601,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "migrating-hugo-blog-with-claude-code",
+        "search-blog-audio-word-timestamps",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "fine-tuning-a-small-language-model-for-rag",
         "running-a-coding-agent-locally",
@@ -8846,6 +8901,7 @@
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "building-a-full-text-search-engine-150-lines-of-code",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
+        "search-blog-audio-word-timestamps",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "github-pages-and-lets-encrypt",
         "migrating-hugo-blog-with-claude-code",
@@ -8866,6 +8922,7 @@
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "building-a-full-text-search-engine-150-lines-of-code",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
+        "search-blog-audio-word-timestamps",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "github-pages-and-lets-encrypt",
         "migrating-hugo-blog-with-claude-code",
@@ -9165,7 +9222,8 @@
         "github-pages-and-lets-encrypt",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "rag-with-a-small-language-model-in-the-browser",
-        "running-a-coding-agent-locally"
+        "running-a-coding-agent-locally",
+        "search-blog-audio-word-timestamps"
       ],
       "hybrid_ranking": [
         "searching-your-hugo-site-with-lunr",
@@ -9185,7 +9243,8 @@
         "github-pages-and-lets-encrypt",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "rag-with-a-small-language-model-in-the-browser",
-        "running-a-coding-agent-locally"
+        "running-a-coding-agent-locally",
+        "search-blog-audio-word-timestamps"
       ]
     },
     {
@@ -9474,6 +9533,7 @@
         "modernizing-python-search-engine",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "searching-your-hugo-site-with-lunr",
+        "search-blog-audio-word-timestamps",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "migrating-hugo-blog-with-claude-code",
         "free-ssl-on-github-pages-with-a-custom-domain",
@@ -9494,6 +9554,7 @@
         "modernizing-python-search-engine",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "searching-your-hugo-site-with-lunr",
+        "search-blog-audio-word-timestamps",
         "toolshed-mcp-servers-for-claude-code-and-codex",
         "migrating-hugo-blog-with-claude-code",
         "free-ssl-on-github-pages-with-a-custom-domain",
@@ -10074,6 +10135,7 @@
         "modernizing-python-search-engine",
         "migrating-hugo-blog-with-claude-code",
         "free-ssl-on-github-pages-with-a-custom-domain",
+        "search-blog-audio-word-timestamps",
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "use-hugo-output-formats-to-generate-lunr-index-files"
       ],
@@ -10094,6 +10156,7 @@
         "modernizing-python-search-engine",
         "migrating-hugo-blog-with-claude-code",
         "free-ssl-on-github-pages-with-a-custom-domain",
+        "search-blog-audio-word-timestamps",
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "use-hugo-output-formats-to-generate-lunr-index-files"
       ]
@@ -10372,6 +10435,7 @@
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "searching-your-hugo-site-with-lunr",
         "building-a-full-text-search-engine-150-lines-of-code",
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "rag-with-a-small-language-model-in-the-browser",
         "use-hugo-output-formats-to-generate-lunr-index-files",
@@ -10392,6 +10456,7 @@
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "searching-your-hugo-site-with-lunr",
         "building-a-full-text-search-engine-150-lines-of-code",
+        "search-blog-audio-word-timestamps",
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "rag-with-a-small-language-model-in-the-browser",
         "use-hugo-output-formats-to-generate-lunr-index-files",
@@ -10676,6 +10741,7 @@
       ],
       "semantic_ranking": [
         "semantic-search-in-your-browser",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "searching-your-hugo-site-with-lunr",
         "running-a-coding-agent-locally",
@@ -10696,6 +10762,7 @@
       ],
       "hybrid_ranking": [
         "semantic-search-in-your-browser",
+        "search-blog-audio-word-timestamps",
         "bloom-filters-bit-arrays-recommendations-caches-bitcoin",
         "searching-your-hugo-site-with-lunr",
         "running-a-coding-agent-locally",
@@ -11001,6 +11068,7 @@
         "migrating-hugo-blog-with-claude-code",
         "ai-agent-dungeon-crawl",
         "github-pages-and-lets-encrypt",
+        "search-blog-audio-word-timestamps",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "modernizing-python-search-engine"
@@ -11021,6 +11089,7 @@
         "migrating-hugo-blog-with-claude-code",
         "ai-agent-dungeon-crawl",
         "github-pages-and-lets-encrypt",
+        "search-blog-audio-word-timestamps",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "use-hugo-output-formats-to-generate-lunr-index-files",
         "modernizing-python-search-engine"
@@ -11841,6 +11910,7 @@
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "ai-agent-dungeon-crawl",
+        "search-blog-audio-word-timestamps",
         "github-pages-and-lets-encrypt",
         "toolshed-mcp-servers-for-claude-code-and-codex"
       ],
@@ -11861,6 +11931,7 @@
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "ai-agent-dungeon-crawl",
+        "search-blog-audio-word-timestamps",
         "github-pages-and-lets-encrypt",
         "toolshed-mcp-servers-for-claude-code-and-codex"
       ]
@@ -12148,6 +12219,7 @@
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "ai-agent-dungeon-crawl",
+        "search-blog-audio-word-timestamps",
         "github-pages-and-lets-encrypt",
         "toolshed-mcp-servers-for-claude-code-and-codex"
       ],
@@ -12168,6 +12240,7 @@
         "tab-plus-search-from-your-url-bar-with-opensearch",
         "narrating-your-blog-with-kokoro-a-local-opensource-model",
         "ai-agent-dungeon-crawl",
+        "search-blog-audio-word-timestamps",
         "github-pages-and-lets-encrypt",
         "toolshed-mcp-servers-for-claude-code-and-codex"
       ]
@@ -12676,6 +12749,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "fine-tuning-a-small-language-model-for-rag",
         "running-a-coding-agent-locally",
+        "search-blog-audio-word-timestamps",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "ai-agent-dungeon-crawl",
         "toolshed-mcp-servers-for-claude-code-and-codex",
@@ -12696,6 +12770,7 @@
         "use-google-cloud-text-to-speech-to-create-an-audio-version-of-your-blog-posts",
         "fine-tuning-a-small-language-model-for-rag",
         "running-a-coding-agent-locally",
+        "search-blog-audio-word-timestamps",
         "free-ssl-on-github-pages-with-a-custom-domain",
         "ai-agent-dungeon-crawl",
         "toolshed-mcp-servers-for-claude-code-and-codex",
