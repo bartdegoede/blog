@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import statistics
 from pathlib import Path
 
 
@@ -32,3 +33,34 @@ def write_json(path, data) -> None:
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n")
     os.replace(tmp, path)
+
+
+MAX_MEDIAN_ERROR = 0.25  # seconds
+
+
+class BadAlignment(Exception):
+    pass
+
+
+def merge(words, aligned) -> list[list]:
+    """Times for the post's own words. `words` is [[original, spoken], ...],
+    `aligned` is [(text, start, end), ...] for each voiced spoken word."""
+    expected = [w for _, spoken in words for w in voiced(spoken)]
+    got = [text for text, _, _ in aligned]
+    if got != expected:
+        raise BadAlignment(f"aligner returned {len(got)} words, expected {len(expected)}, or they differ")
+    out, i = [], 0
+    for original, spoken in words:
+        n = len(voiced(spoken))
+        out.append([original, aligned[i][1], aligned[i + n - 1][2]] if n else [original, None, None])
+        i += n
+    return out
+
+
+def check_error(chunk_starts, aligned) -> tuple[float, float]:
+    """(median, worst) seconds between aligned and true chunk starts."""
+    errors = [abs(aligned[word][1] - start) for word, start in chunk_starts]
+    median, worst = statistics.median(errors), max(errors)
+    if median > MAX_MEDIAN_ERROR:
+        raise BadAlignment(f"median error {median:.2f}s against the true chunk starts")
+    return median, worst
