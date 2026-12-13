@@ -25,10 +25,22 @@ _FOOTNOTE_REF = re.compile(r"\[\^[\w-]+\]")
 _TABLE_SEP = re.compile(r"\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?")
 # "$$...$$" equations: LaTeX source, which would be read out symbol by symbol.
 _DISPLAY_MATH = re.compile(r"\$\$.*?\$\$", re.DOTALL)
+# Kokoro reads these out: "##" as "hash", "\\" as "backslash", emoji by their names.
+_HEADING = re.compile(r"^#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$", re.MULTILINE)
+_BACKSLASH = re.compile(r"\\(?=[^\w\s]|\s|$)")
+_EMOJI = re.compile(r"\(?[\u2600-\u27bf\U0001f000-\U0001faff]\ufe0f?\)?")
+
+
+def _heading_sentence(m: re.Match) -> str:
+    """End a heading in a pause, so it doesn't run into the paragraph below it."""
+    text = m.group(1)
+    return text if text[-1] in ".!?:" else text + "."
 
 
 def to_narration(md_text: str) -> str:
     prose = _DISPLAY_MATH.sub(" ", to_prose(md_text))
+    prose = _HEADING.sub(_heading_sentence, prose)
+    prose = _EMOJI.sub(" ", _BACKSLASH.sub("", prose))
     paragraphs = re.split(r"\n\s*\n", prose)
     paragraphs = [p for p in paragraphs if not _FOOTNOTE_DEF_START.match(p.lstrip())]
     prose = "\n\n".join(paragraphs)

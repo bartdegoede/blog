@@ -48,7 +48,9 @@ Converts blog post markdown to an MP3 using a **local** Kokoro-82M model (via
   names (Qwen, Smol), units (MB, tok/s), slang, compounds (shortcode,
   leaderboard) and typos. Plain respellings often aren't known either; use
   misaki's inline phoneme override, e.g. `Qwen3: "[Qwen](/kwˈɛn/) three"`, and
-  re-check. Letterless leftovers (`#`, `>`, `[1]`) are dropped and not reported.
+  re-check. It doesn't report symbols, and Kokoro does read some of those out: `##` as
+  "hash", `\` as "backslash", emoji by name. `extract.py` strips these; add new
+  offenders there.
 - `--all` backs existing audio up to `backups/` (copy, never delete) before re-rendering.
 - Outputs to `assets/audio/<markdown-stem>.mp3` (content-hashed into the page by Hugo's `fingerprint` so re-rendered audio busts caches).
 
