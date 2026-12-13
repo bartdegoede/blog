@@ -1,7 +1,7 @@
 # Search that jumps into the audio: design
 
 **Date:** 2026-12-13
-**Status:** Design approved in conversation; spec awaiting review
+**Status:** Approved; revised the same day after the feasibility check (step 0)
 **Author:** Bart (with Claude)
 
 ## Goal
@@ -23,56 +23,69 @@ the second one doesn't have to redo the alignment, but builds none of its UI.
 3. **Build time only.** Visitors download timings, never a speech model.
 4. **`transformers` + PyTorch** for alignment, as documented on the model card
    (`transformers[torch,audio]>=5.27.0`). The MLX conversion's page doesn't
-   mention alignment. These go in a separate `align` dependency group so normal
-   narration and index builds don't need them. If they can't be resolved alongside
-   `mlx-audio`, the aligner becomes a standalone uv script with its own
-   dependencies. The model is pinned by revision.
+   mention alignment. The aligner is a standalone uv script with its own locked
+   dependencies, so narration and index builds don't need PyTorch. The model is
+   pinned by revision.
 5. **Semantic and hybrid results only.** Keyword results match whole posts, so
    they have no passage to jump to.
 
-## Step 0: feasibility check (go / no-go)
+## Step 0: feasibility check (done 2026-12-13: go)
 
-Before any other code, align one post on the M1 (16 GB) and record wall time, peak
-memory, unaligned words and timing error (method under Testing).
+One freshly rendered post (379 s, 1,055 spoken words, 18 Kokoro chunks), aligned on
+the M1 with 16 GB:
 
-**Go** if it completes on the laptop, at least 95% of words align, and the median
-error at chunk starts is at most 250 ms. Otherwise stop and discuss. The fallback
-is timings from Kokoro's own chunk lengths, recorded while rendering. That needs a
-re-render of every post, only gives chunk-level times, and changes the post's story.
+| | GPU (fp16) | CPU (fp32) |
+|---|---|---|
+| Align time | 9.0 s | 14.8 s |
+| Median error at chunk starts | 31 ms | 31 ms |
+| Worst error | 51 ms | 51 ms |
+
+Every spoken word was timed. The gate was 95% aligned and 250 ms median.
+
+**It also broke an assumption.** The first version of this spec relied on unaligned
+words to reveal a post edited since it was narrated. They don't. With a chunk
+deleted from the text, or chunks of another post inserted, Nano still timed every
+word and reported no error. So the text must be *known* to match the audio: the
+renderer now saves what it read (component 1), and the aligner uses that, never the
+current Markdown. Every post is re-rendered once to create these files.
 
 ## Components
 
-### 1. Spoken-text map: `scripts/tts/spoken.py`
+### 1. Narration record: `scripts/tts/spoken.py`, written by `render_post`
 
-`apply_lexicon` and `apply_pronunciation_rules` rewrite text without recording what
-changed. This module produces, for a post, the list of original narration words,
-each with the spoken words that replace it:
+Rendering a post also writes `assets/audio/<stem>.narration.json`:
 
-- `MLX` -> `M L X`; `int8` -> `int eight`
-- Phoneme overrides count as their bracketed word: `[Qwen](/kwˈɛn/) three` -> `Qwen three`
+    {"audio_sha256": "...",
+     "words": [["MLX", "M L X"], ["is", "is"], ...],
+     "chunk_starts": [[0, 0.33], [64, 24.09], ...]}
 
-Joined, the spoken words must equal what `narration_chunks` sends to Kokoro, with
-phoneme markup reduced to its word. A test asserts this for every published post.
+- `words` pairs each word of the post with what Kokoro was given for it, with
+  phoneme overrides reduced to their word (`[Qwen](/kwˈɛn/) three` -> `Qwen three`).
+  A test asserts that, for every post, the spoken side equals the rendered text.
+- `chunk_starts` is the answer key: for each Kokoro chunk, the index of its first
+  spoken word and when its sound really starts.
 
-### 2. Aligner: `scripts/tts/align.py`
+### 2. Aligner: `scripts/align_audio.py`
 
-Runs on one post or `--all`. For each post it aligns the MP3 with the spoken words,
-merges them back to original words (first start, last end), and writes
-`assets/audio/<stem>.words.json`:
+A standalone uv script with its own pinned dependencies. For one post or `--all`, it
+aligns the MP3 with the recorded spoken words, merges them back to the post's words
+and writes `assets/audio/<stem>.words.json`:
 
     {"audio_sha256": "...", "model": "...@<revision>",
-     "words": [["Seven", 0.31, 0.58], ["years", 0.58, 0.80], ...]}
+     "words": [["Seven", 0.31, 0.58], ["##", null, null], ...]}
 
-Words that fail to align keep their place with `null` times. If more than 5% fail,
-the script reports the post and writes nothing for it. The likely cause is a post
-or lexicon edited since the audio was rendered; the fix is to re-render.
+Symbols that are never spoken get `null` times. It writes nothing and reports the
+post when: there is no narration record, the record is for a different MP3, any
+spoken word is missing, or the median error against `chunk_starts` is over 250 ms.
 
 ### 3. Passage times: `scripts/build_search_index.py`
 
 After building the index, find where each search chunk starts in its post's
 narration, and take the time of that word (or the next timed word within the
-passage). Both texts come from `to_prose`, so this is a word-sequence match, not a
-fuzzy one, after applying the narration's own clean-up to the chunk. Repeated
+passage). Both texts come from `to_prose`, so the chunk's first eight words are
+matched exactly, after applying the narration's own clean-up to the chunk. On the
+current posts this finds 451 of 491 chunks; the other 40 are all footnotes. A
+passage edited since the render doesn't match, so it simply gets no link. Repeated
 phrases resolve by searching forward in chunk order, allowing for chunk overlap.
 
 The result is `static/search/audio.<hash>.json`: an array with one entry per chunk
@@ -107,14 +120,12 @@ Render audio -> align -> build the search index. `CLAUDE.md` gets updated to mat
 
 ## Testing
 
-- **Timing accuracy, no labels needed:** render one post to a scratch folder and add
-  up Kokoro's chunk lengths to get each chunk's true start. Trim leading silence,
-  since a chunk's first word starts after it. Align that render and report median
-  and 95th-percentile error. This measures clean synthetic speech in one voice, and
-  the post says so.
-- **Python unit tests:** lexicon mapping, merging, the 5% limit, passage lookup
-  (overlap, repeats, footnotes), stale-hash handling. The model is stubbed; a real
-  alignment sits behind the existing `slow` marker.
+- **Timing accuracy, no labels needed:** every render records its true chunk starts,
+  so the aligner reports its own error on every post. This measures clean synthetic
+  speech in one voice, and the post says so.
+- **Python unit tests:** lexicon mapping, merging, refusing bad alignments, passage
+  lookup (overlap, repeats, footnotes), stale-hash handling. None load the model;
+  `align_audio.py --all` exercises it on every post.
 - **JS unit tests:** time formatting, `#t=` parsing, optional audio file handling.
 - **Browser check:** search, click the link, confirm the player's position.
 - **By ear:** Bart listens to about ten jumps across different posts.
@@ -124,7 +135,8 @@ Render audio -> align -> build the search index. `CLAUDE.md` gets updated to mat
 - Opens with the demo.
 - Says early on that Bart works at Cohere, and that this is a fun experiment, not
   a benchmark.
-- Covers: aligning instead of transcribing, the "M L X" problem, checking timings
+- Covers: aligning instead of transcribing, the "M L X" problem, an aligner that
+  happily times words nobody said, checking timings
   against Kokoro's own clock, and the search bug found along the way.
 - Uses only numbers we measured, or ones attributed to the model card.
 - Ends by pointing to the read-along.
