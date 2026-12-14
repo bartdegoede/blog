@@ -21,6 +21,16 @@ taxonomies:
   category: categories
   tag: tags
 
+# Nothing links to the category and tag pages, and they only repeat the post list.
+# Keep them out of search engines so the sitemap holds just the real pages.
+cascade:
+  - target:
+      kind: '{taxonomy,term}'
+    params:
+      robotsNoIndex: true
+    sitemap:
+      disable: true
+
 menu:
   main:
     - name: About
