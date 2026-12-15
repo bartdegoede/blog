@@ -36,6 +36,8 @@ rendering, alignment or model.
    SHA-256, so `audio.currentSrc` must contain `audio_sha256`. This also keeps the
    feature off when a browser falls back to an `.ogg`: those are older recordings with
    different timing (855 s against 405 s for the Lunr post).
+6. **On by default, with an off switch** in the player. The choice is remembered
+   across posts. Off means all of it: highlighting, scrolling and click to play.
 
 ## Components
 
@@ -87,8 +89,19 @@ No DOM, unit-tested with `node --test`.
   `caretPositionFromPoint`, or `caretRangeFromPoint` in browsers that lack it. A
   click in empty space does nothing.
 
+- **Off switch.** A "Read along" button in the player's controls, next to the speed
+  menu, with `aria-pressed` and a visible on/off state that doesn't rely on colour
+  alone. The shortcode renders it `hidden`; the module shows it on the post's own
+  player when the browser supports highlights and the post has timings. It's there
+  before the first play, so it can be turned off in advance, and then the timings
+  aren't downloaded. Turning it off clears the highlight and the hint at once, and the
+  audio keeps playing. Turning it on during playback loads the timings if needed and
+  highlights the current word. If the timings fail to load or don't match the audio,
+  the button is hidden again. The choice is stored in `localStorage` as
+  `tts-read-along`; if storage is unavailable, it lasts for the page.
+
 The word highlight is visual only and isn't announced to screen readers. The player
-gets one line of text saying that a word can be clicked, shown once the feature is
+gets one line of text saying that a word can be clicked, shown while the feature is
 active. Keyboard users keep the existing controls.
 
 ### 4. Styles: `assets/css/extended/custom.css`
@@ -99,7 +112,8 @@ over normal text, links and inline code.
 
 ### 5. Analytics
 
-One GA4 event, `audio_word_click`, guarded on `gtag` like the player's others.
+Two GA4 events, guarded on `gtag` like the player's others: `audio_word_click`, and
+`audio_read_along` with `enabled` when the switch is used.
 
 ## Testing
 
@@ -111,7 +125,10 @@ One GA4 event, `audio_word_click`, guarded on `gtag` like the player's others.
   - on one post, seeking to known times highlights the expected word and sentence;
   - clicking a word seeks to it, while links and selections behave normally;
   - scrolling away stops following, and scrolling back resumes it;
-  - mismatched or missing timings leave a working player and no highlight;
+  - mismatched or missing timings leave a working player, no highlight and no switch;
+  - switching off mid-play clears the highlight without pausing, stops scrolling and
+    click to play, and survives a reload without downloading timings; switching back
+    on highlights the current word;
   - `.post-content`'s HTML is the same before and after.
 - **By hand:** both themes, Safari and Firefox, a phone, and 2x speed.
 
@@ -134,4 +151,4 @@ re-rendered post must be re-aligned or its highlighting switches off.
 ## Out of scope
 
 Highlighting in browsers without the Custom Highlight API, reading code blocks aloud,
-a setting to turn highlighting off, new `.ogg` files, read-along for demo clips.
+new `.ogg` files, separate settings for highlighting, scrolling and click to play, read-along for demo clips.
