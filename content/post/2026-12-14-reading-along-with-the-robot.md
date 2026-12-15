@@ -9,25 +9,25 @@ description: "Posts on this blog now highlight the words while the narrator read
 related: []
 ---
 
-[Last time](/search-blog-audio-word-timestamps/) I had a speech model work out when every word on this blog is read out loud, and then used that for a play button in the search results. That only needs the first word of every passage, so I was sitting on 26,000 timestamps and ignoring most of them.
+[In the last post](/search-blog-audio-word-timestamps/) I had a speech model work out word timestamps on the text-to-speech outputs for each post, and then used that for a play button in the search results. That only needs the first word of every passage, so the other 26,000ish timestamps sat there mostly ignored.
 
-Press play on this post and you'll see what the rest are for. The sentence that's being read lights up, and so does the word. The page scrolls along, and if you click on a word, the narrator continues from there.<!-- more -->
+If you press play on this post you'll see what the rest are for. The sentence that's being read lights up, and so does the exact word. The page scrolls along, and if you click on a word, the narrator continues from there.<!-- more -->
 
-If that drives you up the wall, there's a "Read along" button in the player that turns it off, and it stays off.
+If that drives you up the wall there's a "Read along" button in the player that turns it off, and it'll stay off.
 
 (Same disclaimer as last time: I work at [Cohere](https://cohere.com), and the timestamps come from [a model we made](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano). There's no machine learning in this post though, all of that was already done.)
 
 ## Words are short
 
-The obvious version of this is karaoke: highlight the word that's being said. But the median word on this blog takes 0.27 seconds to say, and one in ten is gone in less than 0.09 seconds. Nobody reads along with that.
+The obvious version of this is karaoke: highlight the word that's being said. But the median word on this blog takes 0.27 seconds to say, and one in ten is gone in less than 0.09 seconds. That's very jerky and not great product UX.
 
-Sentences are a lot calmer, with a median of 4.2 seconds. So the sentence gets a soft background that tells you where you are, and the word gets a brighter one on top that tells you how far along it is.
+Sentences are a lot calmer, with a median of 4.2 seconds needed to read aloud. So the sentence gets a soft background that tells you where you are, and the word gets a brighter one on top that tells you how far along it is.
 
-It also means you can't use the `timeupdate` event that audio players normally use to move their progress bar. That one fires about four times a second, which is slower than the narrator talks. So while the audio is playing, the page checks the time on every frame instead, and only does something if the word has changed.
+It also means you can't use [the `timeupdate` event](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/timeupdate_event) that audio players normally use to move their progress bar. That one fires about four times a second, which is slower than the narrator is talking. So while the audio is playing, the page checks the time on every frame instead, and only does something if the word has changed.
 
 ## Finding the words
 
-I have a list of words with timestamps, and I have a page with words on it. Those should be the same words, because the narration was made from the post.
+I have [a list of words with timestamps](https://github.com/bartdegoede/blog/blob/main/assets/audio/2026-12-13-teaching-my-blog-to-listen-to-itself.words.json), and I have a page with words on it. Those should be the same words, because the narration was made from the post.
 
 Mostly. The narrator skips code blocks and footnotes, and says a few things that aren't really there, like the "1." in front of a list item (your browser makes those up, they're not in the text). So the script walks through both lists at the same time. If two words are the same, great, next. If they're not, it looks for the closest spot where three words in a row agree again, and continues from there. It only ever moves forward, so using the same phrase twice doesn't send you back to the top of the page.
 
@@ -43,7 +43,7 @@ That's the last word of a paragraph and the first word of the next one. Hugo min
 
 ## No spans
 
-The way I'd have done this a few years ago is to wrap every word in a `<span>`, and move a class around. That's almost 2,900 extra elements for my longest post, in between the links and the bold bits, for something most people won't turn on.
+The way I'd have done this a few years ago is to wrap every word in a `<span>`, and move a class around. That's almost 2,900 extra elements for my longest post, in between the links and the bold bits, for something most people won't use.
 
 Turns out browsers have a thing for this now, the [CSS Custom Highlight API](https://developer.mozilla.org/en-US/docs/Web/API/CSS_Custom_Highlight_API). You point at a piece of text, give it a name, and style that name in CSS:
 
