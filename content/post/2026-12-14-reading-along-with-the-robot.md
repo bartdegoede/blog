@@ -6,6 +6,9 @@ slug: "highlight-words-while-audio-plays"
 categories: ["javascript", "css", "text-to-speech"]
 keywords: ["css custom highlight api", "read along", "karaoke", "word timestamps", "forced alignment", "text-to-speech", "accessibility", "hugo"]
 description: "Posts on this blog now highlight the words while the narrator reads them, and you can click a word to start listening there. It uses the CSS Custom Highlight API, so it doesn't add a single element to the text."
+cover:
+    image: "/img/2026-12-14-reading-along-with-the-robot/cover.jpg"
+    alt: "Pencil sketch of a robot singing into a microphone on a wooden desk, next to a mug reading 'encore' and a small amplifier, under the title 'Reading along with the robot' with a karaoke ball bouncing on the highlighted word 'along'"
 related:
   - search-blog-audio-word-timestamps
   - narrating-your-blog-with-kokoro-a-local-opensource-model
