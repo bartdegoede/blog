@@ -73,11 +73,21 @@
 
 {{- /* Here, not in extend_footer.html: the footer is partialCached across pages. */ -}}
 {{- if .HasShortcode "audio" }}
-{{- $jump := resources.Get "js/audio/jump.js" | js.Build (dict "minify" true "target" "es2017" "format" "esm") | fingerprint }}
+{{- $opts := dict "minify" true "target" "es2017" "format" "esm" }}
+{{- $jump := resources.Get "js/audio/jump.js" | js.Build $opts | fingerprint }}
 <script type="module" data-cf-async="false">
 import { followTimeHash } from "{{ $jump.RelPermalink }}";
 followTimeHash();
 </script>
+{{- /* Word timings exist for the post's own narration only (scripts/align_audio.py). */ -}}
+{{- with resources.Get (printf "audio/%s.words.json" .File.ContentBaseName) }}
+{{- $timings := . | fingerprint }}
+{{- $readAlong := resources.Get "js/audio/readalong.js" | js.Build $opts | fingerprint }}
+<script type="module" data-cf-async="false">
+import { readAlong } from "{{ $readAlong.RelPermalink }}";
+readAlong({ track: "{{ $.File.ContentBaseName }}", timings: "{{ $timings.RelPermalink }}" });
+</script>
+{{- end }}
 {{- end }}
 
 {{- end }}{{/* end main */}}

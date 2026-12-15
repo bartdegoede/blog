@@ -68,6 +68,7 @@ body {
 }
 
 .tts-play,
+.tts-read-along,
 .tts-speed {
     background: var(--tertiary);
     color: var(--primary);
@@ -80,6 +81,7 @@ body {
 }
 
 .tts-play:hover,
+.tts-read-along:hover,
 .tts-speed:hover {
     background: var(--border);
 }
@@ -97,6 +99,61 @@ body {
     color: var(--secondary);
     font-size: 0.85rem;
     font-variant-numeric: tabular-nums;
+}
+
+/* Read-along: assets/js/audio/readalong.js */
+.tts-read-along {
+    margin-left: auto;
+}
+
+.tts-read-along + .tts-speed {
+    margin-left: 0;
+}
+
+.tts-read-along[hidden] + .tts-speed {
+    margin-left: auto;
+}
+
+.tts-read-along::before {
+    content: "\25CB\00A0" / "";
+}
+
+.tts-read-along[aria-pressed="true"]::before {
+    content: "\25CF\00A0" / "";
+}
+
+.tts-hint {
+    color: var(--secondary);
+    font-weight: 400;
+}
+
+.tts-hint::before {
+    content: "\00A0\00B7\00A0";
+}
+
+/* Keeps its space while hidden: on phones it wraps, and would shift the page. */
+.tts-hint[hidden] {
+    display: inline;
+    visibility: hidden;
+}
+
+/* Literal colours: not every browser resolves var() in ::highlight(). */
+::highlight(tts-sentence) {
+    background-color: #fff3c4;
+}
+
+::highlight(tts-word) {
+    background-color: #ffd54a;
+    color: #1e1e1e;
+}
+
+.dark ::highlight(tts-sentence) {
+    background-color: #453c1c;
+}
+
+.dark ::highlight(tts-word) {
+    background-color: #e6b93c;
+    color: #1e1e1e;
 }
 
 /* Figure and Image Styling */
