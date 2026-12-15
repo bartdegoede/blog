@@ -1,7 +1,7 @@
 # Read-along: highlight the post while it's narrated
 
 **Date:** 2026-12-14
-**Status:** Design approved; spec awaiting review
+**Status:** Approved
 **Author:** Bart (with Claude)
 
 ## Goal
@@ -80,8 +80,8 @@ No DOM, unit-tested with `node --test`.
   sentence with no matched words shows nothing.
 - **Scrolling.** When a new sentence starts outside the comfortable part of the
   viewport, scroll it to the upper third. `wheel`, `touchmove` or a scrolling key
-  turns following off. It turns back on when the spoken sentence is visible again, or
-  when the listener presses play or jumps. With `prefers-reduced-motion` the scroll is
+  turns following off. It turns back on when a spoken sentence starts comfortably
+  inside the viewport again (so resuming never yanks the page), or when the listener presses play or jumps. With `prefers-reduced-motion` the scroll is
   instant. Our own scrolling must not count as the reader's.
 - **Click to play.** After the first play, clicking a matched word seeks to its start
   and plays. Ignored: clicks on links, buttons and other controls, clicks with a
@@ -91,8 +91,8 @@ No DOM, unit-tested with `node --test`.
 
 - **Off switch.** A "Read along" button in the player's controls, next to the speed
   menu, with `aria-pressed` and a visible on/off state that doesn't rely on colour
-  alone. The shortcode renders it `hidden`; the module shows it on the post's own
-  player when the browser supports highlights and the post has timings. It's there
+  alone. The module adds it, not the shortcode, so it stays out of RSS and the page's
+  plain text. It appears on the post's own player when the browser supports highlights and the post has timings. It's there
   before the first play, so it can be turned off in advance, and then the timings
   aren't downloaded. Turning it off clears the highlight and the hint at once, and the
   audio keeps playing. Turning it on during playback loads the timings if needed and
@@ -101,7 +101,7 @@ No DOM, unit-tested with `node --test`.
   `tts-read-along`; if storage is unavailable, it lasts for the page.
 
 The word highlight is visual only and isn't announced to screen readers. The player
-gets one line of text saying that a word can be clicked, shown while the feature is
+gets a short hint on its title line saying that a word can be clicked, shown while the feature is
 active. Keyboard users keep the existing controls.
 
 ### 4. Styles: `assets/css/extended/custom.css`
