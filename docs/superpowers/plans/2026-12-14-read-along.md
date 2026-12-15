@@ -550,7 +550,7 @@ export function readAlong({ track, timings }) {
   let sentence = -1;
   let frame = 0;
 
-  const track_event = (name, params) => {
+  const sendEvent = (name, params) => {
     if (typeof gtag === "function") gtag("event", name, { audio_track: track, ...params });
   };
 
@@ -642,7 +642,7 @@ export function readAlong({ track, timings }) {
   button.addEventListener("click", () => {
     enabled = !enabled;
     savePreference(enabled);
-    track_event("audio_read_along", { enabled });
+    sendEvent("audio_read_along", { enabled });
     update();
     if (enabled) start();
     else clear();
@@ -664,7 +664,7 @@ export function readAlong({ track, timings }) {
     if (at < 0) return;
     audio.currentTime = script.starts[at];
     audio.play();
-    track_event("audio_word_click");
+    sendEvent("audio_word_click");
   });
 
   update();

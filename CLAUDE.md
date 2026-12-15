@@ -76,6 +76,23 @@ in this order: render the audio, align it, then run `build_search_index.py` and
 - Browser check: `hugo server --port 1314`, then
   `BASE_URL=http://localhost:1314 node tests/e2e/audio.e2e.mjs`.
 
+### Read-along
+
+While a post's narration plays, the page highlights the sentence and word being read,
+scrolls along, and plays from a clicked word. A "Read along" button in the player turns
+it all off (`localStorage` key `tts-read-along`).
+
+- `assets/js/audio/align.js`: matches narrated words to the page's text. No DOM,
+  unit-tested (`tests/js/audio-align.test.mjs`).
+- `assets/js/audio/readalong.js`: the DOM side. It colours ranges with the CSS Custom
+  Highlight API, so the post's HTML never changes. Browsers without it get the plain player.
+- It uses the post's `.words.json`, loaded on first play. If you re-render a post without
+  re-aligning it, read-along switches itself off (it compares the audio's hash).
+- `normalize` drops punctuation and case; what the narration skips belongs in `SKIP`.
+- Browser check (plays every narrated post, so it takes a minute or so): `hugo server --port 1314`,
+  then `BASE_URL=http://localhost:1314 node tests/e2e/readalong.e2e.mjs`. It fails when
+  under 99% of a post's spoken words are found on the page.
+
 ## Architecture
 
 **Important:** The `public/` directory is a **git submodule** (registered in `.gitmodules`) that tracks the `master` branch of the GitHub Pages deployment repo (`bartdegoede.github.io`). Its build output is committed and pushed to *that* repo, not to this one's history. The `deploy.sh` script handles committing and pushing within `public/` independently; the parent repo's submodule pointer is intentionally left lagging (`M public` in `git status` is expected — don't feel obliged to bump it).
