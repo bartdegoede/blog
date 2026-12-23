@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hugo:
+    name: Hugo build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # Only the theme: public/ is the deploy repo and isn't needed to build.
+      - run: git submodule update --init --depth 1 themes/PaperMod
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      # Build somewhere other than public/, the deploy submodule.
+      - run: hugo --destination "$RUNNER_TEMP/site"
+
+  js:
+    name: JS unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test "tests/js/*.test.mjs"
+
+  python:
+    name: Python tests + lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # tests/test_sitemap.py builds the site, so this job needs Hugo too.
+      - run: git submodule update --init --depth 1 themes/PaperMod
+      - uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg espeak-ng
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      # The slow tests download and run Kokoro; they stay local.
+      - run: uv run pytest -m "not slow" -q
