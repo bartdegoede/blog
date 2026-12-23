@@ -29,3 +29,7 @@ pythonpath = ["scripts"]
 markers = [
     "slow: tests that download/run the Kokoro model (deselect with -m 'not slow')",
 ]
+
+[tool.ruff]
+# bloom.py mirrors the code in the 2018 Bloom filter post; keep it as published.
+extend-exclude = ["scripts/bloom.py"]

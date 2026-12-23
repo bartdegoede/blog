@@ -17,7 +17,9 @@ def test_max_chunk_sim_takes_best_pair():
 
 
 def test_rank_related_orders_and_thresholds():
-    single = lambda v: np.array([v], dtype=np.float32)
+    def single(v):
+        return np.array([v], dtype=np.float32)
+
     chunk_mats = {
         "a": single([1.0, 0.0, 0.0]),
         "b": single([0.9, 0.1, 0.0]),   # close to a

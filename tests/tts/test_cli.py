@@ -108,7 +108,7 @@ def test_render_post_also_writes_peaks(tmp_path):
     def real_ish_synth(text, voice="af_heart", speed=1.0):
         return np.full(2400, 0.2, dtype=np.float32)
 
-    out = render_post(md, "af_heart", 1.0, {}, real_ish_synth, audio_dir=out_dir)
+    render_post(md, "af_heart", 1.0, {}, real_ish_synth, audio_dir=out_dir)
     assert (out_dir / "2020-01-01-hello.peaks.json").exists()
 
 
